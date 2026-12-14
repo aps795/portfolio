@@ -98,6 +98,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 
   // Smooth scroll for anchor links
+  const siteHeader = document.querySelector('.site-header');
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     const href = a.getAttribute('href');
     if (href === '#' || href === '#0') return;
@@ -105,7 +106,8 @@ document.addEventListener('DOMContentLoaded', function () {
       const target = document.querySelector(this.getAttribute('href'));
       if (target) {
         e.preventDefault();
-        const top = target.getBoundingClientRect().top + window.pageYOffset - 14;
+        const headerOffset = siteHeader ? siteHeader.offsetHeight : 0;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - headerOffset - 14;
         window.scrollTo({ top, behavior: 'smooth' });
         setTimeout(() => {
           target.setAttribute('tabindex', '-1');
